@@ -1,0 +1,544 @@
+/* ═══════════════════════════════════════════════════════════
+   GRIMORIO DIGITAL DE ARRABAL · V1
+   Dirección visual: geometría, editorial, negro, papel, azul, verde.
+   Animación: no divertir — hipnotizar. 600/900/1200 ms.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Tinta y papel */
+  --ink: #0b0b0e;
+  --ink-soft: #15151a;
+  --paper: #ece7dc;
+  --paper-dim: #d9d2c2;
+  --linea: rgba(236, 231, 220, 0.14);
+  --linea-paper: rgba(11, 11, 14, 0.16);
+
+  /* Acentos */
+  --azul: #2b4bdd;
+  --azul-claro: #6d84f0;
+  --verde: #2e8f5f;
+  --verde-claro: #58bd8c;
+
+  /* Tipografía */
+  --serif: Georgia, "Times New Roman", "Iowan Old Style", serif;
+  --mono: "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+
+  /* Sistema de animación (Brief §06) */
+  --dur-1: 600ms;
+  --dur-2: 900ms;
+  --dur-3: 1200ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+a { color: inherit; }
+
+/* ── Cabecera ─────────────────────────────────────────── */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: color-mix(in srgb, var(--ink) 82%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linea);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.brand-mark { width: 26px; height: 26px; color: var(--paper); }
+
+.brand-name {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brand-name em { font-style: normal; color: var(--azul-claro); }
+
+.site-nav {
+  display: flex;
+  gap: 1.6rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity var(--dur-1) var(--ease-out-quint);
+}
+
+.site-nav a:hover { opacity: 1; }
+
+.nav-cta {
+  color: var(--verde-claro);
+  opacity: 1 !important;
+}
+
+/* ── Hero · Rito de Apertura ──────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 1.5rem 4rem;
+  overflow: hidden;
+}
+
+/* Retícula tenue de fondo */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 42%, black 30%, transparent 75%);
+  opacity: 0.5;
+}
+
+.sigilo { position: relative; }
+
+.sigilo-stage {
+  width: min(300px, 62vw);
+  height: min(300px, 62vw);
+  margin: 0 auto;
+  position: relative;
+}
+
+.sigilo-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sigilo-caption {
+  display: block;
+  margin-top: 1.4rem;
+  color: var(--paper-dim);
+  opacity: 0.8;
+  min-height: 1.2em;
+  transition: opacity var(--dur-3) var(--ease-in-out-quart);
+}
+
+.claim {
+  margin-top: 2.4rem;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.claim-line { display: block; }
+
+.hero-sub {
+  margin-top: 1.4rem;
+  max-width: 34rem;
+  color: var(--paper-dim);
+}
+
+.hero-ctas {
+  margin-top: 2.6rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.95rem 1.8rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease-out-quint),
+    color var(--dur-1) var(--ease-out-quint),
+    border-color var(--dur-1) var(--ease-out-quint);
+}
+
+.btn-primary {
+  background: var(--azul);
+  color: var(--paper);
+}
+
+.btn-primary:hover { background: var(--azul-claro); color: var(--ink); }
+
+.btn-ghost {
+  border-color: var(--linea);
+  color: var(--paper);
+  background: transparent;
+}
+
+.btn-ghost:hover { border-color: var(--verde-claro); color: var(--verde-claro); }
+
+.hero-hint {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--paper-dim);
+  opacity: 0.5;
+}
+
+/* Entrada del hero: revelado lento en cascada */
+.hero > *:not(.hero-grid) {
+  animation: hero-reveal var(--dur-3) var(--ease-out-expo) both;
+}
+
+.hero .claim     { animation-delay: 200ms; }
+.hero .hero-sub  { animation-delay: 380ms; }
+.hero .hero-ctas { animation-delay: 540ms; }
+.hero .hero-hint { animation-delay: 900ms; }
+
+@keyframes hero-reveal {
+  from { opacity: 0; transform: translateY(18px); filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* La animación de hero-hint termina en su posición centrada */
+.hero .hero-hint {
+  animation-name: hero-reveal-hint;
+}
+
+@keyframes hero-reveal-hint {
+  from { opacity: 0; transform: translate(-50%, 18px); filter: blur(3px); }
+  to   { opacity: 0.5; transform: translateX(-50%); filter: none; }
+}
+
+/* ── Secciones ────────────────────────────────────────── */
+.section {
+  padding: 6.5rem 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.section-paper {
+  max-width: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.section-paper > * {
+  max-width: 68rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.4rem;
+  align-items: baseline;
+  border-top: 1px solid var(--linea);
+  padding-top: 1.2rem;
+  margin-bottom: 3.2rem;
+}
+
+.section-paper .section-head { border-top-color: var(--linea-paper); }
+
+.section-num { opacity: 0.55; }
+
+.section-head h2 {
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.01em;
+}
+
+.section-lede {
+  grid-column: 2;
+  max-width: 38rem;
+  opacity: 0.75;
+}
+
+/* ── Manifiesto ───────────────────────────────────────── */
+.manifiesto-body {
+  max-width: 44rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.55;
+  display: grid;
+  gap: 1.6rem;
+}
+
+.manifiesto-body strong { color: var(--azul); font-weight: 600; }
+.manifiesto-body em { color: var(--verde); }
+
+/* ── Trabajos ─────────────────────────────────────────── */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.6rem;
+}
+
+.filtro {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--paper-dim);
+  background: transparent;
+  border: 1px solid var(--linea);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition:
+    color var(--dur-1) var(--ease-out-quint),
+    border-color var(--dur-1) var(--ease-out-quint);
+}
+
+.filtro:hover { color: var(--paper); }
+
+.filtro.is-active {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.trabajos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.6rem;
+}
+
+.trabajo {
+  border: 1px solid var(--linea);
+  transition: opacity var(--dur-2) var(--ease-out-quint);
+}
+
+.trabajo.filtrado { display: none; }
+
+.trabajo-visual {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: var(--ink-soft);
+  border-bottom: 1px solid var(--linea);
+}
+
+.trabajo-visual svg { width: 46%; height: auto; }
+
+.trabajo-meta { padding: 1.2rem 1.3rem 1.5rem; }
+
+.trabajo-cat { color: var(--verde-claro); }
+
+.trabajo-meta h3 {
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin: 0.5rem 0 0.4rem;
+}
+
+.trabajo-meta p { font-size: 0.92rem; color: var(--paper-dim); }
+
+/* ── Disciplinas ──────────────────────────────────────── */
+.disciplinas {
+  display: grid;
+  gap: 0;
+}
+
+.disciplina {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) 2fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--linea-paper);
+}
+
+.disciplina:first-child { border-top: 1px solid var(--linea-paper); }
+
+.disciplina dt {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.disciplina dt .mono { color: var(--azul); }
+
+.disciplina dd { align-self: center; opacity: 0.78; font-size: 0.98rem; }
+
+/* ── Laboratorio ──────────────────────────────────────── */
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.6rem;
+}
+
+.lab-card {
+  border: 1px dashed var(--linea);
+  padding: 1.6rem 1.5rem 1.8rem;
+  background:
+    linear-gradient(transparent calc(100% - 1px), var(--linea) 0) 0 0 / 100% 2.2rem;
+}
+
+.lab-tag { color: var(--verde-claro); }
+
+.lab-card h3 {
+  font-weight: 400;
+  font-size: 1.2rem;
+  margin: 0.7rem 0 0.5rem;
+}
+
+.lab-card p { font-size: 0.93rem; color: var(--paper-dim); }
+
+/* ── Bitácora ─────────────────────────────────────────── */
+.bitacora-lista { list-style: none; }
+
+.entrada {
+  border-bottom: 1px solid var(--linea-paper);
+  padding: 1.3rem 0;
+}
+
+.entrada:first-child { border-top: 1px solid var(--linea-paper); }
+
+.entrada-meta { display: block; color: var(--verde); margin-bottom: 0.3rem; }
+
+.entrada a {
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.entrada-flecha {
+  color: var(--azul);
+  transition: transform var(--dur-1) var(--ease-out-expo);
+}
+
+.entrada a:hover .entrada-flecha { transform: translateX(0.5rem); }
+
+.bitacora-nota { margin-top: 2.4rem; opacity: 0.55; }
+
+/* ── Invocación ───────────────────────────────────────── */
+.section-invocacion { max-width: 52rem; }
+
+.invocacion-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.invocacion-form label { display: grid; gap: 0.45rem; }
+
+.invocacion-form .campo-ancho { grid-column: 1 / -1; }
+
+.invocacion-form .mono { color: var(--paper-dim); }
+
+.invocacion-form input,
+.invocacion-form textarea {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--paper);
+  background: var(--ink-soft);
+  border: 1px solid var(--linea);
+  padding: 0.85rem 1rem;
+  resize: vertical;
+  transition: border-color var(--dur-1) var(--ease-out-quint);
+}
+
+.invocacion-form input:focus,
+.invocacion-form textarea:focus {
+  outline: none;
+  border-color: var(--azul-claro);
+}
+
+.invocacion-form .btn { justify-self: start; }
+
+/* ── Pie ──────────────────────────────────────────────── */
+.site-footer {
+  border-top: 1px solid var(--linea);
+  padding: 2.2rem 2rem;
+}
+
+.footer-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  color: var(--paper-dim);
+  opacity: 0.7;
+}
+
+.footer-vivo { color: var(--verde-claro); }
+
+/* ── Revelado al hacer scroll (Brief §06) ─────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(2px);
+  transition:
+    opacity var(--dur-2) var(--ease-out-expo),
+    transform var(--dur-2) var(--ease-out-expo),
+    filter var(--dur-2) var(--ease-out-expo);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ── Accesibilidad: movimiento reducido ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero > *:not(.hero-grid) { animation: none; }
+  .hero .hero-hint { opacity: 0.5; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 720px) {
+  .site-header { padding: 0.8rem 1rem; }
+  .site-nav { gap: 0.9rem; font-size: 0.62rem; }
+  .brand-name { display: none; }
+  .section { padding: 4.5rem 1.2rem; }
+  .disciplina { grid-template-columns: 1fr; gap: 0.4rem; }
+  .invocacion-form { grid-template-columns: 1fr; }
+}
